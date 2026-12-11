@@ -39,14 +39,17 @@ def main() -> None:
     output_dir = resolve_output_dir()
     os.makedirs(output_dir, exist_ok=True)
     output_path = os.path.join(output_dir, OUTPUT_FILENAME)
-    with open(output_path, "w", encoding="utf-8") as f:
-        f.write(text)
+    # Write bytes, not text: no newline translation can ever alter
+    # the line, on any platform the harness runs on.
+    payload = text.encode("utf-8")
+    with open(output_path, "wb") as f:
+        f.write(payload)
 
     # Verify the file on disk is byte-exact: the same line, no
-    # trailing newline and no newline translation.
+    # trailing newline.
     with open(output_path, "rb") as f:
         written = f.read()
-    if written != text.encode("utf-8"):
+    if written != payload:
         raise ValueError("output file does not match the line exactly")
 
     print(f"wrote {output_path} ({len(text)} chars)")
