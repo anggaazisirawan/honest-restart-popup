@@ -2,10 +2,10 @@
 
 The program writes a single plain-text line to /output/entry.txt: the
 brutally honest 'Restart Required to Install Updates' popup that pops
-up mid-work, right when you have 40 unsaved tabs open. The honesty:
-yes, the restart is now, and no, the system has no idea which of your
-tabs were important — so the only real choice is restarting now or
-being reminded in 10 minutes, forever.
+up mid-work. The honesty: this update fixes 12 bugs and adds 3 new
+ones, and the restore will bring back everything except the one tab
+you needed, the form you filled, and your will to live — so the only
+real choice is restarting now or bargaining.
 
 Standard library only, no network, deterministic: the same line is
 written on every run.
@@ -14,9 +14,10 @@ written on every run.
 import os
 
 LINE = (
-    "Restart required to finish updates. Yes, now. No, we have no "
-    "idea which of your 40 tabs were important. [Restart now] "
-    "[Remind me in 10 minutes, forever]"
+    "Restart required: this update fixes 12 bugs and adds 3 new "
+    "ones. We will restore everything except the one tab you "
+    "needed, the form you filled, and your will to live. "
+    "[Restart now] [Bargain]"
 )
 
 OUTPUT_FILENAME = "entry.txt"
