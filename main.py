@@ -2,10 +2,10 @@
 
 The program writes a single plain-text line to /output/entry.txt: the
 brutally honest 'Restart Required to Install Updates' popup that pops
-up mid-work. The honesty: this update fixes 12 bugs and adds 3 new
-ones, and the restore will bring back everything except the one tab
-you needed, the form you filled, and your will to live — so the only
-real choice is restarting now or bargaining.
+up mid-work. The honesty: this restart exists to fix a Solitaire
+bug, and your 40 unsaved tabs, the invoice due at midnight, and the
+render at 99% will not be coming with us — so the only real choices
+are restarting now or screaming.
 
 Standard library only, no network, deterministic: the same line is
 written on every run.
@@ -14,10 +14,9 @@ written on every run.
 import os
 
 LINE = (
-    "Restart required: this update fixes 12 bugs and adds 3 new "
-    "ones. We will restore everything except the one tab you "
-    "needed, the form you filled, and your will to live. "
-    "[Restart now] [Bargain]"
+    "Restart required to fix a Solitaire bug. Your 40 unsaved "
+    "tabs, the invoice due at midnight, and the render at 99% "
+    "will not be coming with us. [Restart now] [Scream]"
 )
 
 OUTPUT_FILENAME = "entry.txt"
